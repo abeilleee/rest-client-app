@@ -76,7 +76,7 @@
       "name": "Имя",
       "email": "Эл. почта",
       "password": "Пароль",
-      "confirmPassword": "ПодтвердsignInите пароль",
+      "confirmPassword": "Подтвердите пароль",
       "rememberMe": "Запомнить меня",
       "forgotPassword": "Забыли пароль?",
       "signIn": "Войти",
@@ -110,5 +110,23 @@
       "signIn": "Войти",
       "signUp": "Регистрация"
     }
+  },
+  "ClientPage": {
+    "title": "REST Клиент",
+    "methodLabel": "Метод",
+    "headersTitle": "Заголовки",
+    "urlLabel": "URL запроса",
+    "urlPlaceholder": "Введите URL запроса",
+    "errorMsg": "Необходимо указать URL-адрес",
+    "addHeader": "+ Добавить заголовок",
+    "key": "Ключ",
+    "value": "Значение",
+    "bodyPlaceholder": "Введите тело запроса",
+    "prettify": "Форматировать",
+    "bodyEditorTitle": "Редактор тела запроса",
+    "generatedCode": "Сгенерированный код",
+    "response": "Ответ",
+    "send": "Отправить",
+    "sending": "Отправка..."
   }
 }

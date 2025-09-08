@@ -110,5 +110,23 @@
       "signIn": "Sign In",
       "signUp": "Sign Up"
     }
+  },
+  "ClientPage": {
+    "title": "REST Client",
+    "methodLabel": "Method",
+    "headersTitle": "Headers",
+    "urlLabel": "Request URL",
+    "urlPlaceholder": "Enter request URL",
+    "errorMsg": "URL is required",
+    "addHeader": "+ Add Header",
+    "key": "key",
+    "value": "value",
+    "bodyPlaceholder": "Enter request body",
+    "prettify": "Prettify",
+    "bodyEditorTitle": "Request Body",
+    "generatedCode": "Generated Code",
+    "response": "Response",
+    "send": "Send",
+    "sending": "Sending..."
   }
 }
