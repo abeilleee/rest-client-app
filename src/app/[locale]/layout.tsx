@@ -4,7 +4,9 @@ import { Roboto } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import Header from '@/components/Header';
 import { routing } from '@/i18n/routing';
+import { createClient } from '@/utils/supabase/server';
 import theme from '../../theme';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -33,12 +35,19 @@ export default async function LocaleLayout({ children, params }: Props) {
   }
   setRequestLocale(locale);
 
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const isAuth = !!data.user;
+
   return (
-    <html lang={locale} className={roboto.variable}>
+    <html className={roboto.variable}>
       <body>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
-            <NextIntlClientProvider>{children}</NextIntlClientProvider>
+            <NextIntlClientProvider>
+              <Header isAuth={isAuth} />
+              {children}
+            </NextIntlClientProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

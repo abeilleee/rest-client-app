@@ -3,7 +3,7 @@ import { getRequestConfig } from 'next-intl/server';
 import { routing } from './routing';
 import type messages from '../../messages/en.json';
 
-type Messages = typeof messages;
+export type Messages = typeof messages;
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

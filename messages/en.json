@@ -7,5 +7,70 @@
     "message": "Page Not Found",
     "description": "The page you're looking for doesn't exist or has been moved",
     "returnHome": "Return to Home"
+  },
+  "ErrorPage": {
+    "title": "Error",
+    "errorCode": "Error Code",
+    "goHome": "Go Home"
+  },
+  "Header": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "client": "REST Client",
+    "history": "History",
+    "variables": "Variables"
+  },
+  "Account": {
+    "myProfile": "My Profile",
+    "email": "Email",
+    "fullName": "Full Name",
+    "userName": "Username",
+    "website": "Website",
+    "saveChanges": "Save Changes",
+    "signOut": "Sign Out",
+    "loadError": "Error loading profile: {message}",
+    "updateSuccess": "Profile updated successfully!",
+    "updateError": "Error updating profile: {message}"
+  },
+  "Auth": {
+    "AuthForm": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "signIn": "Sign In",
+      "signUp": "Sign Up",
+      "errors": {
+        "email": "Please enter a valid email",
+        "password": "Please enter a valid password"
+      }
+    },
+    "PasswordStrength": {
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong",
+      "veryStrong": "Very strong",
+      "rules": {
+        "minLength": "At least 8 characters",
+        "hasLetter": "At least one letter",
+        "hasDigit": "At least one digit",
+        "hasSpecial": "At least one special character"
+      }
+    },
+    "AuthHeader": {
+      "signInTitle": "Sign In",
+      "signInSubtitle": "Welcome back! Please log in to continue",
+      "signUpTitle": "Sign Up",
+      "signUpSubtitle": "Create your account to get started"
+    },
+    "AuthFooter": {
+      "noAccount": "Don’t have an account?",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign In",
+      "signUp": "Sign Up"
+    }
   }
 }
