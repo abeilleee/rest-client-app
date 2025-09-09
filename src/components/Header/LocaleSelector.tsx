@@ -2,7 +2,7 @@
 
 import { ToggleButtonGroup, ToggleButton } from '@mui/material';
 import { useLocale } from 'next-intl';
-import { useRouter, usePathname } from '../i18n/navigation';
+import { useRouter, usePathname } from '../../i18n/navigation';
 import type { Locale } from 'next-intl';
 import type { MouseEvent } from 'react';
 
@@ -20,7 +20,7 @@ export default function LocaleSelector() {
   };
 
   return (
-    <ToggleButtonGroup size="small" value={locale} exclusive onChange={handleLocaleChange}>
+    <ToggleButtonGroup value={locale} exclusive onChange={handleLocaleChange}>
       <ToggleButton value="en" aria-label="english">
         EN
       </ToggleButton>

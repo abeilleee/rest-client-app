@@ -48,7 +48,7 @@ export default function ClientPage() {
   };
 
   return (
-    <Container maxWidth="xl" sx={{ p: 3 }}>
+    <Container maxWidth="xl" sx={{ p: 3, flex: 1 }}>
       <Paper elevation={2} sx={{ p: 3 }}>
         <Typography variant="h4" gutterBottom>
           {t('title')}

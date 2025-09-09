@@ -5,9 +5,11 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import useScrollTrigger from '@mui/material/useScrollTrigger';
 import { useTranslations } from 'next-intl';
-import { useActionState, useEffect, useState } from 'react';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 import { signOut } from '@/app/actions';
+import { useSignOutRedirect } from '@/hooks/useSignOutRedirect';
 import { Link } from '@/i18n/navigation';
+import { createClient } from '@/utils/supabase/client';
 import LocaleSelector from './LocaleSelector';
 import type { SignState } from '@/app/types/types';
 import type { PropsWithChildren, SyntheticEvent } from 'react';
@@ -58,6 +60,16 @@ export default function Header({ isAuth, window }: HeaderProps) {
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const t = useTranslations('Header');
 
+  useSignOutRedirect();
+  const supabase = createClient();
+
+  const onSubmit = async () => {
+    await supabase.auth.signOut();
+    startTransition(() => {
+      formAction();
+    });
+  };
+
   useEffect(() => {
     if (state.error?.message) {
       setOpenSnackbar(true);
@@ -73,7 +85,7 @@ export default function Header({ isAuth, window }: HeaderProps) {
     <>
       <ElevationScroll window={window}>
         <Toolbar>
-          <Stack flex={1} direction="row" gap={2} justifyContent="space-between">
+          <Stack maxWidth="xl" flex={1} direction="row" gap={2} justifyContent="space-between" marginX="auto">
             <Stack direction="row" gap={2} alignItems="center">
               <Button component={Link} href="/" sx={{ display: 'flex' }}>
                 <Box
@@ -102,7 +114,7 @@ export default function Header({ isAuth, window }: HeaderProps) {
             <Stack direction="row" gap={6} alignItems="center">
               <Stack direction="row" gap={2} alignItems="center">
                 {isAuth ? (
-                  <form action={formAction}>
+                  <form onSubmit={() => void onSubmit()}>
                     <Button disabled={pending} type="submit" size="large" variant="contained">
                       {t('signOut')}
                     </Button>

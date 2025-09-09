@@ -85,7 +85,7 @@ export default function HistoryItem({ request }: Props) {
             },
           }}
         >
-          <Box sx={{ minWidth: 75, '@media (max-width:1100px)': { width: '100%', pr: 0 } }}>
+          <Box sx={{ minWidth: 7, '@media (max-width:1100px)': { width: '100%', pr: 0 } }}>
             <Chip
               label={request.method}
               color={methodColors[request.method]}

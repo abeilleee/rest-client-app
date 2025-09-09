@@ -1,6 +1,12 @@
 {
   "HomePage": {
-    "title": "Привет Мир!"
+    "welcome": "Приветствую!",
+    "welcomeBack": "Добро пожаловать",
+    "client": "REST клиент",
+    "history": "История",
+    "variables": "Переменные",
+    "signIn": "Войти",
+    "signUp": "Регистрация"
   },
   "NotFoundPage": {
     "title": "404",

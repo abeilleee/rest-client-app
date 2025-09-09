@@ -1,0 +1,15 @@
+import ClientPage from '@/components/Client';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Client | REST Client App',
+  description: 'Manage, send, and test your HTTP requests easily with REST Client App.',
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
+export default function Client() {
+  return <ClientPage />;
+}

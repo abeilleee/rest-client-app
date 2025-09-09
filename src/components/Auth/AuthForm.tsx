@@ -5,6 +5,7 @@ import { Stack, Button, TextField, Snackbar, Alert } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { startTransition, useActionState, useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { createClient } from '@/utils/supabase/client';
 import { signScheme } from '@/utils/validation';
 import PasswordField from './PasswordField';
 import type { AuthPageProps } from './';
@@ -37,7 +38,15 @@ export default function AuthForm({ mode, formAction }: AuthFormProps) {
 
   const password = watch('password') || '';
 
-  const onSubmit = (data: SignFormData) => {
+  const supabase = createClient();
+
+  const onSubmit = async (data: SignFormData) => {
+    if (mode === 'signIn') {
+      await supabase.auth.signInWithPassword(data);
+    } else {
+      await supabase.auth.signUp(data);
+    }
+
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       formData.append(key, value);

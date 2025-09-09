@@ -1,6 +1,12 @@
 {
   "HomePage": {
-    "title": "Hello World!"
+    "welcome": "Welcome!",
+    "welcomeBack": "Welcome back",
+    "client": "REST Client",
+    "history": "History",
+    "variables": "Variables",
+    "signIn": "Sign In",
+    "signUp": "Sign Up"
   },
   "NotFoundPage": {
     "title": "404",

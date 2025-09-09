@@ -66,8 +66,8 @@ const VariablesContainer = () => {
   };
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4 }}>
-      <Paper sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Container maxWidth="lg" sx={{ p: 4, flex: 1 }}>
+      <Paper sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 2, maxwidth: '200px' }}>
         <VariablesHeader onAdd={handleAdd} />
         <Box display="flex" flexDirection="column" gap={2}>
           {variables.length > 0 ? (
