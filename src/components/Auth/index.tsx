@@ -4,9 +4,10 @@ import AuthContainer from './AuthContainer';
 import AuthFooter from './AuthFooter';
 import AuthForm from './AuthForm';
 import AuthHeader from './AuthHeader';
+import type { AuthMode } from '@/types/types';
 
 export type AuthPageProps = {
-  mode: 'signIn' | 'signUp';
+  mode: AuthMode;
 };
 
 const formActions = {

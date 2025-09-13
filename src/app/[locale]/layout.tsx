@@ -6,8 +6,10 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
 import { routing } from '@/i18n/routing';
+import NotistackProvider from '@/providers/NotistackProvider';
+import { VariablesProvider } from '@/providers/VariablesProvider';
+import theme from '@/theme';
 import { createClient } from '@/utils/supabase/server';
-import theme from '../../theme';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -45,8 +47,12 @@ export default async function LocaleLayout({ children, params }: Props) {
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <NextIntlClientProvider>
-              <Header isAuth={isAuth} />
-              {children}
+              <NotistackProvider>
+                <VariablesProvider>
+                  <Header isAuth={isAuth} />
+                  {children}
+                </VariablesProvider>
+              </NotistackProvider>
             </NextIntlClientProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>

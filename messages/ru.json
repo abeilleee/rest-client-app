@@ -58,6 +58,7 @@
     "goHome": "На главную"
   },
   "Header": {
+    "mainPage": "Главная страница",
     "signIn": "Войти",
     "signUp": "Регистрация",
     "signOut": "Выйти",
@@ -134,5 +135,15 @@
     "response": "Ответ",
     "send": "Отправить",
     "sending": "Отправка..."
+  },
+  "useVariables": {
+    "localStorageError": "Ошибка при работе с LocalStorage: {message}",
+    "emptyKeyOrValue": "Имя переменной и значение не могут быть пустыми",
+    "keyHasSpaces": "Имя переменной \"{key}\" не должно содержать пробелов",
+    "keyAlreadyExists": "Переменная \"{key}\" уже существует",
+    "keyNotDefined": "Переменная \"{key}\" не определена"
+  },
+  "useRestClient": {
+    "errorData": "Проверьте правильность введённых данных"
   }
 }

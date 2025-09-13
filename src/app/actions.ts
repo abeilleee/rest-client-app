@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { createClient } from '@/utils/supabase/server';
-import type { SignState, AuthMode } from '@/app/types/types';
+import type { SignState, AuthMode } from '@/types/types';
 
 async function handleAuth(mode: AuthMode, _prevState: SignState, formData: FormData): Promise<SignState> {
   const supabase = await createClient();

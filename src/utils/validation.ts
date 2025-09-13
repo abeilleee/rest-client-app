@@ -13,4 +13,12 @@ export const signScheme = z.object({
     .regex(/[^\p{L}\p{N}]/u, passwordErrorMessage),
 });
 
+export const restRequestSchema = z.object({
+  url: z.url(),
+  method: z.enum(['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS']),
+  headers: z.record(z.string(), z.string()).optional(),
+  body: z.unknown().optional(),
+});
+
 export type SignFormData = z.infer<typeof signScheme>;
+export type RestRequestValidated = z.infer<typeof restRequestSchema>;

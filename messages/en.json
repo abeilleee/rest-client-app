@@ -58,6 +58,7 @@
     "goHome": "Go Home"
   },
   "Header": {
+    "mainPage": "Main Page",
     "signIn": "Sign In",
     "signUp": "Sign Up",
     "signOut": "Sign Out",
@@ -134,5 +135,15 @@
     "response": "Response",
     "send": "Send",
     "sending": "Sending..."
+  },
+  "useVariables": {
+    "localStorageError": "Error accessing LocalStorage: {message}",
+    "emptyKeyOrValue": "Variable name and value cannot be empty",
+    "keyHasSpaces": "Variable name \"{key}\" must not contain spaces",
+    "keyAlreadyExists": "Variable \"{key}\" already exists",
+    "keyNotDefined": "Variable \"{key}\" is not defined"
+  },
+  "useRestClient": {
+    "errorData": "Please check the correctness of the entered data"
   }
 }

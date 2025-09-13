@@ -1,18 +1,19 @@
 'use client';
 
-import { Alert, AppBar, Button, Snackbar, Stack } from '@mui/material';
+import { AppBar, Button, Stack } from '@mui/material';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import useScrollTrigger from '@mui/material/useScrollTrigger';
 import { useTranslations } from 'next-intl';
-import { startTransition, useActionState, useEffect, useState } from 'react';
+import { startTransition, useActionState, useEffect } from 'react';
 import { signOut } from '@/app/actions';
+import { useNotifications } from '@/hooks/useNotifications';
 import { useSignOutRedirect } from '@/hooks/useSignOutRedirect';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/utils/supabase/client';
 import LocaleSelector from './LocaleSelector';
-import type { SignState } from '@/app/types/types';
-import type { PropsWithChildren, SyntheticEvent } from 'react';
+import type { SignState } from '@/types/types';
+import type { PropsWithChildren } from 'react';
 
 type HeaderProps = {
   isAuth: boolean;
@@ -57,8 +58,8 @@ const initialState: SignState = {
 
 export default function Header({ isAuth, window }: HeaderProps) {
   const [state, formAction, pending] = useActionState(signOut, initialState);
-  const [openSnackbar, setOpenSnackbar] = useState(false);
   const t = useTranslations('Header');
+  const { showError } = useNotifications();
 
   useSignOutRedirect();
   const supabase = createClient();
@@ -72,79 +73,67 @@ export default function Header({ isAuth, window }: HeaderProps) {
 
   useEffect(() => {
     if (state.error?.message) {
-      setOpenSnackbar(true);
+      showError(state.error.message);
     }
-  }, [state.error]);
-
-  const handleCloseSnackbar = (_event?: SyntheticEvent | Event, reason?: string) => {
-    if (reason === 'clickaway') return;
-    setOpenSnackbar(false);
-  };
+  }, [showError, state.error?.message]);
 
   return (
-    <>
-      <ElevationScroll window={window}>
-        <Toolbar>
-          <Stack maxWidth="xl" flex={1} direction="row" gap={2} justifyContent="space-between" marginX="auto">
-            <Stack direction="row" gap={2} alignItems="center">
-              <Button component={Link} href="/" sx={{ display: 'flex' }}>
-                <Box
-                  component="img"
-                  src="/logo.svg"
-                  alt="Logo"
-                  sx={{ width: { xs: 40, md: 50 }, height: { xs: 40, md: 50 } }}
-                />
-              </Button>
+    <ElevationScroll window={window}>
+      <Toolbar>
+        <Stack maxWidth="xl" flex={1} direction="row" gap={2} justifyContent="space-between" marginX="auto">
+          <Stack direction="row" gap={2} alignItems="center">
+            <Button component={Link} href="/" sx={{ display: 'flex' }}>
+              <Box
+                component="img"
+                src="/logo.svg"
+                alt="Logo"
+                sx={{ width: { xs: 40, md: 50 }, height: { xs: 40, md: 50 } }}
+              />
+            </Button>
 
-              {isAuth && (
-                <Stack direction="row" gap={2} alignItems="center">
-                  <Button size="large" variant="contained" component={Link} href="/client">
-                    {t('client')}
-                  </Button>
-                  <Button size="large" variant="contained" component={Link} href="/history">
-                    {t('history')}
-                  </Button>
-                  <Button size="large" variant="contained" component={Link} href="/variables">
-                    {t('variables')}
-                  </Button>
-                </Stack>
-              )}
-            </Stack>
-
-            <Stack direction="row" gap={6} alignItems="center">
+            {isAuth && (
               <Stack direction="row" gap={2} alignItems="center">
-                {isAuth ? (
+                <Button size="large" variant="contained" component={Link} href="/client">
+                  {t('client')}
+                </Button>
+                <Button size="large" variant="contained" component={Link} href="/history">
+                  {t('history')}
+                </Button>
+                <Button size="large" variant="contained" component={Link} href="/variables">
+                  {t('variables')}
+                </Button>
+              </Stack>
+            )}
+          </Stack>
+
+          <Stack direction="row" gap={6} alignItems="center">
+            <Stack direction="row" gap={2} alignItems="center">
+              {isAuth ? (
+                <>
+                  <Button size="large" variant="contained" component={Link} href="/">
+                    {t('mainPage')}
+                  </Button>
                   <form onSubmit={() => void onSubmit()}>
                     <Button disabled={pending} type="submit" size="large" variant="contained">
                       {t('signOut')}
                     </Button>
                   </form>
-                ) : (
-                  <>
-                    <Button size="large" variant="contained" component={Link} href="/signin">
-                      {t('signIn')}
-                    </Button>
-                    <Button size="large" variant="contained" component={Link} href="/signup">
-                      {t('signUp')}
-                    </Button>
-                  </>
-                )}
-              </Stack>
-              <LocaleSelector />
+                </>
+              ) : (
+                <>
+                  <Button size="large" variant="contained" component={Link} href="/signin">
+                    {t('signIn')}
+                  </Button>
+                  <Button size="large" variant="contained" component={Link} href="/signup">
+                    {t('signUp')}
+                  </Button>
+                </>
+              )}
             </Stack>
+            <LocaleSelector />
           </Stack>
-        </Toolbar>
-      </ElevationScroll>
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={4000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert onClose={handleCloseSnackbar} severity="error" variant="filled" sx={{ width: '100%' }}>
-          {state.error?.message}
-        </Alert>
-      </Snackbar>
-    </>
+        </Stack>
+      </Toolbar>
+    </ElevationScroll>
   );
 }
