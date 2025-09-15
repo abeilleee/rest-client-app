@@ -28,3 +28,38 @@ export type RestResponse<T = unknown> = {
   headers?: Record<string, string>;
   error?: string;
 };
+
+export type AnalyticsData = {
+  url: string;
+  method: string;
+  status: number;
+  duration: number;
+  request_size: number;
+  response_size: number;
+  error: string | null;
+  timestamp: string;
+};
+export type AnalyticsDataAuth = { user_id: string } & AnalyticsData;
+export type AnalyticsTableData = { id: string } & AnalyticsDataAuth;
+
+export type AnalyticsStats = {
+  totalRequests: number;
+  successRequests: number;
+  clientErrorRequests: number;
+  serverErrorRequests: number;
+  successRate: number;
+  clientErrorRate: number;
+  serverErrorRate: number;
+
+  avgDuration: number;
+  minDuration: number;
+  maxDuration: number;
+
+  avgRequestSize: number;
+  minRequestSize: number;
+  maxRequestSize: number;
+
+  avgResponseSize: number;
+  minResponseSize: number;
+  maxResponseSize: number;
+};

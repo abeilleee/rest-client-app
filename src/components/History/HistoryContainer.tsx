@@ -1,23 +1,35 @@
 import { Container, Paper } from '@mui/material';
-import AnalyticsSection from './AnalyticsSection';
-import HistoryEmptyState from './HistoryEmptyState';
-import HistoryHeader from './HistoryHeader';
-import HistoryList from './HistoryList';
-import { mockRequests } from './mockRequests';
+import type { ReactNode } from 'react';
 
-const HistoryContainer = () => {
+type HystoryContainerProps = {
+  children: ReactNode;
+};
+
+export default function HistoryContainer({ children }: HystoryContainerProps) {
   return (
     <Container
-      maxWidth="lg"
-      sx={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', p: 4, flex: 1 }}
+      component={'main'}
+      maxWidth="xl"
+      sx={{
+        p: 4,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        flex: 1,
+      }}
     >
-      <Paper sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
-        <HistoryHeader />
-        {mockRequests.length ? <HistoryList requests={mockRequests} /> : <HistoryEmptyState />}
-        <AnalyticsSection />
+      <Paper
+        elevation={2}
+        sx={{
+          p: 4,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 6,
+          width: '100%',
+        }}
+      >
+        {children}
       </Paper>
     </Container>
   );
-};
-
-export default HistoryContainer;
+}

@@ -1,7 +1,9 @@
 import axios from 'axios';
 import { NextResponse } from 'next/server';
+import { logServerError } from '@/utils/logger';
+import { sendAnalytics } from '@/utils/supabase/analytics';
 import { restRequestSchema } from '@/utils/validation';
-import type { RestResponse } from '@/types/types';
+import type { AnalyticsData, RestResponse } from '@/types/types';
 import type { RestRequestValidated } from '@/utils/validation';
 import type { AxiosRequestConfig } from 'axios';
 
@@ -42,17 +44,22 @@ export async function POST(req: Request) {
       headers: axiosRes.headers as Record<string, string>,
     };
 
-    const analytics = {
+    const analytics: AnalyticsData = {
       duration,
       status: axiosRes.status,
       timestamp: requestTimestamp.toISOString(),
       method: restReq.method,
-      requestSize,
-      responseSize,
+      request_size: requestSize,
+      response_size: responseSize,
       error: (axiosRes.data as { error?: string }).error ?? null,
       url: restReq.url,
     };
-    console.log('[Analytics]', analytics);
+
+    try {
+      await sendAnalytics(analytics);
+    } catch (error) {
+      await logServerError(error);
+    }
 
     return NextResponse.json(restRes);
   } catch (err: unknown) {

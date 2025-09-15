@@ -9,9 +9,43 @@ import nextPlugin from '@next/eslint-plugin-next';
 import tseslint from 'typescript-eslint';
 import { importX } from 'eslint-plugin-import-x';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import checkFile from 'eslint-plugin-check-file';
 
 export default defineConfig(
-  globalIgnores(['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'messages/*.d.json.ts']),
+  globalIgnores([
+    'src/app/globals.css',
+    'src/app/favicon.ico',
+    'node_modules/**',
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+    'messages/*.d.json.ts',
+    'src/types/*.d.ts',
+    'coverage/**',
+  ]),
+  {
+    files: ['src/**/*.*'],
+    plugins: {
+      'check-file': checkFile,
+    },
+    rules: {
+      'check-file/folder-match-with-fex': [
+        'error',
+        {
+          '*.test.{js,jsx,ts,tsx}': '**/__tests__/',
+        },
+      ],
+      'check-file/filename-naming-convention': [
+        'error',
+        {
+          'src/app/**/*.{jsx,tsx}': 'KEBAB_CASE',
+          'src/components/**/!(index).{jsx,tsx}': 'PASCAL_CASE',
+          '**/*.{js,ts}': 'CAMEL_CASE',
+        },
+      ],
+    },
+  },
   {
     name: 'reactConfig',
     settings: {

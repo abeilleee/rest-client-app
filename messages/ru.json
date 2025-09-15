@@ -19,13 +19,38 @@
     "headerSubtitle": "Просмотр выполненных запросов и аналитики",
     "emptyTitle": "Вы ещё не выполняли запросов",
     "emptyMessage": "Здесь пусто. Попробуйте:",
-    "emptyButton": "Перейти в REST Client",
+    "emptyButton": "Перейти в REST клиент",
     "analyticsTitle": "Аналитика (Скоро будет)",
     "analyticsPlaceholder": "Графики и статистика появятся после интеграции бэкенда",
-    "urlCopied": "URL скопирован",
-    "req": "Запрос:",
-    "res": "Ответ:",
-    "ms": "мс"
+    "clearHistory": "Очистить историю",
+    "HistoryTable": {
+      "timestamp": "Время",
+      "method": "Метод",
+      "url": "URL",
+      "status": "Статус",
+      "latency": "Задержка (мс)",
+      "reqSize": "Размер запроса (Б)",
+      "respSize": "Размер ответа (Б)"
+    },
+    "AnalyticsDashboard": {
+      "RequestMetrics": {
+        "totalRequests": "Всего запросов:",
+        "successRequests": "Успешных запросов",
+        "clientErrors": "Ошибок клиента (4xx)",
+        "serverErrors": "Ошибок сервера (5xx)"
+      },
+      "PerformanceMetrics": {
+        "title": "Аналитика производительности:",
+        "avgLatency": "Средняя задержка",
+        "avgLatencySubtitle": "мин: {min} мс, макс: {max} мс",
+        "avgRequestSize": "Средний размер запроса",
+        "avgRequestSizeSubtitle": "мин: {min} Б, макс: {max} Б",
+        "avgResponseSize": "Средний размер ответа",
+        "avgResponseSizeSubtitle": "мин: {min} Б, макс: {max} Б",
+        "unitTime": "{value} мс",
+        "unitBype": "{value} Б"
+      }
+    }
   },
   "VariablesPage": {
     "headerTitle": "Переменные",

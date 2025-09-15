@@ -22,10 +22,35 @@
     "emptyButton": "Go to REST Client",
     "analyticsTitle": "Analytics (Coming Soon)",
     "analyticsPlaceholder": "Charts and stats will be displayed here after backend integration",
-    "urlCopied": "URL copied",
-    "req": "Req:",
-    "res": "Res:",
-    "ms": "ms"
+    "clearHistory": "Clear history",
+    "HistoryTable": {
+      "timestamp": "Timestamp",
+      "method": "Method",
+      "url": "URL",
+      "status": "Status",
+      "latency": "Latency (ms)",
+      "reqSize": "Req Size (B)",
+      "respSize": "Resp Size (B)"
+    },
+    "AnalyticsDashboard": {
+      "RequestMetrics": {
+        "totalRequests": "Total requests:",
+        "successRequests": "Successful requests",
+        "clientErrors": "Client errors (4xx)",
+        "serverErrors": "Server errors (5xx)"
+      },
+      "PerformanceMetrics": {
+        "title": "Performance metrics:",
+        "avgLatency": "Average latency",
+        "avgLatencySubtitle": "min: {min} ms, max: {max} ms",
+        "avgRequestSize": "Average request size",
+        "avgRequestSizeSubtitle": "min: {min} B, max: {max} B",
+        "avgResponseSize": "Average response size",
+        "avgResponseSizeSubtitle": "min: {min} B, max: {max} B",
+        "unitTime": "{value} ms",
+        "unitBype": "{value} B"
+      }
+    }
   },
   "VariablesPage": {
     "headerTitle": "Variables",

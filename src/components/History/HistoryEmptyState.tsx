@@ -1,33 +1,23 @@
-'use client';
+import SearchOffIco from '@mui/icons-material/SearchOff';
+import { Stack, Typography, Button } from '@mui/material';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
-import { Box, Typography, Button } from '@mui/material';
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
-
-export default function HistoryEmptyState() {
-  const t = useTranslations('HistoryPage');
+export default async function HistoryEmptyState() {
+  const t = await getTranslations('HistoryPage');
+  const locale = await getLocale();
 
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        py: 5,
-        gap: 2,
-        textAlign: 'center',
-      }}
-    >
-      <HistoryEduIcon sx={{ fontSize: 60, color: 'text.secondary' }} />
-      <Typography variant="h6">{t('emptyTitle')}</Typography>
-      <Typography variant="body2" sx={{ mb: 2 }}>
+    <Stack textAlign="center" justifyContent="center" alignItems="center" gap={2} height="80%">
+      <SearchOffIco sx={{ fontSize: 160, color: 'text.secondary' }} />
+      <Typography component="h2" variant="h4">
+        {t('emptyTitle')}
+      </Typography>
+      <Typography variant="h5" color="text.secondary">
         {t('emptyMessage')}
       </Typography>
-      <Button variant="contained" component={Link} href={`/client`}>
+      <Button variant="contained" href={`/${locale}/client`}>
         {t('emptyButton')}
       </Button>
-    </Box>
+    </Stack>
   );
 }

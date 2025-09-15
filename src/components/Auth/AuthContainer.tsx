@@ -8,6 +8,7 @@ type AuthContainerProps = {
 export default function AuthContainer({ children }: AuthContainerProps) {
   return (
     <Container
+      component={'main'}
       sx={{
         display: 'flex',
         justifyContent: 'center',

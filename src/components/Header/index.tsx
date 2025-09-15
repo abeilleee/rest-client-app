@@ -13,7 +13,7 @@ import { Link } from '@/i18n/navigation';
 import { createClient } from '@/utils/supabase/client';
 import LocaleSelector from './LocaleSelector';
 import type { SignState } from '@/types/types';
-import type { PropsWithChildren } from 'react';
+import type { FormEvent, PropsWithChildren } from 'react';
 
 type HeaderProps = {
   isAuth: boolean;
@@ -64,7 +64,8 @@ export default function Header({ isAuth, window }: HeaderProps) {
   useSignOutRedirect();
   const supabase = createClient();
 
-  const onSubmit = async () => {
+  const onSubmit = async (event: FormEvent) => {
+    event.preventDefault();
     await supabase.auth.signOut();
     startTransition(() => {
       formAction();
@@ -113,7 +114,7 @@ export default function Header({ isAuth, window }: HeaderProps) {
                   <Button size="large" variant="contained" component={Link} href="/">
                     {t('mainPage')}
                   </Button>
-                  <form onSubmit={() => void onSubmit()}>
+                  <form onSubmit={(event) => void onSubmit(event)}>
                     <Button disabled={pending} type="submit" size="large" variant="contained">
                       {t('signOut')}
                     </Button>
