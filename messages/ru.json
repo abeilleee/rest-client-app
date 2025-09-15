@@ -215,5 +215,13 @@
         ]
       }
     ]
+  },
+  "Footer": {
+    "authors": "Авторы",
+    "authorsList": [
+      { "name": "Майя Рагимова", "github": "https://github.com/abeilleee" },
+      { "name": "Дмитрий Сологуб", "github": "https://github.com/soljahd" },
+      { "name": "Сергей Кудрин", "github": "https://github.com/Kenny-alive/" }
+    ]
   }
 }

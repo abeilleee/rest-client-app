@@ -215,5 +215,13 @@
         ]
       }
     ]
+  },
+  "Footer": {
+    "authors": "Authors",
+    "authorsList": [
+      { "name": "Mayya Ragimova", "github": "https://github.com/abeilleee" },
+      { "name": "Dzmitry Solahub", "github": "https://github.com/soljahd" },
+      { "name": "Sergey Kudrin", "github": "https://github.com/Kenny-alive/" }
+    ]
   }
 }

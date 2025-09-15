@@ -19,7 +19,7 @@ export default function SendRequestButton({ isLoading, disabled, onClick }: Send
       startIcon={isLoading ? <CircularProgress size={16} /> : <Send />}
       sx={{ minWidth: 125, mt: 1 }}
     >
-      {isLoading ? `${t('sending')}` : `${t('send')}`}
+      {isLoading ? t('sending') : t('send')}
     </Button>
   );
 }

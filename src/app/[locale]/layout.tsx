@@ -4,6 +4,7 @@ import { Roboto } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header';
 import { routing } from '@/i18n/routing';
 import NotistackProvider from '@/providers/NotistackProvider';
@@ -51,6 +52,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <VariablesProvider>
                   <Header isAuth={isAuth} />
                   {children}
+                  <Footer />
                 </VariablesProvider>
               </NotistackProvider>
             </NextIntlClientProvider>
