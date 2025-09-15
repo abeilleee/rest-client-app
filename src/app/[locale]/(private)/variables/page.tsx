@@ -1,5 +1,6 @@
-import VariablesContainer from '@/components/Variables/VariablesContainer';
+import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
+const VariablesContainer = dynamic(() => import('@/components/Variables/VariablesContainer'));
 
 export const metadata: Metadata = {
   title: 'Environment Variables | REST Client App',

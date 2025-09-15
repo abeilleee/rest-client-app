@@ -6,7 +6,8 @@
     "history": "History",
     "variables": "Variables",
     "signIn": "Sign In",
-    "signUp": "Sign Up"
+    "signUp": "Sign Up",
+    "aboutUs": "About Us"
   },
   "NotFoundPage": {
     "title": "404",
@@ -64,18 +65,17 @@
     "cancelButton": "Cancel",
     "saveButton": "Save",
     "deleteButton": "Delete",
-    "name": "Name",
+    "key": "Key",
     "value": "Value",
     "scope": "Scope",
     "actions": "Actions",
     "editButton": "Edit Variable",
     "global": "Global",
     "environment": "Environment",
-    "searchPlaceholder": "Search by name...",
+    "searchPlaceholder": "Search by key...",
     "edit": "Edit",
     "delete": "Delete",
-    "copy": "Copy",
-    "copied": "Value copied to clipboard"
+    "keyReadOnly": "This key cannot be changed"
   },
   "ErrorPage": {
     "title": "Error",
@@ -170,5 +170,50 @@
   },
   "useRestClient": {
     "errorData": "Please check the correctness of the entered data"
+  },
+  "Team": {
+    "title": "Meet Our Team",
+    "contributionsTitle": "Key Contributions:",
+    "collaborationTitle": "Final Project Overview",
+    "gitHubProfile": "GitHub Profile",
+    "collaborationText": "Our team built this final project for the React course at RS School. We focused on creating a lightweight REST Client using React, Next.js, and TypeScript that demonstrates modern web development practices. Each team member contributed ideas, code, and testing efforts to make the project functional, interactive, and user-friendly.",
+    "members": [
+      {
+        "name": "Mayya Ragimova",
+        "role": "Frontend Developer",
+        "github": "https://github.com/abeilleee",
+        "photo": "/honeybee.jpg",
+        "bio": "Mayya is our expert at turning bugs into features and coffee into code. She loves bees, so her software is always buzzing 🐝.",
+        "contributions": [
+          "Made the 'Send' button actually send requests (yes, it was harder than it sounds).",
+          "Added so many console.logs the project looked like a diary.",
+          "Could have written tests... but decided to write memes in the code instead."
+        ]
+      },
+      {
+        "name": "Dzmitry Solahub",
+        "role": "Team Lead & Developer",
+        "github": "https://github.com/soljahd",
+        "photo": "/soljahd.jpg",
+        "bio": "Dzmitry is a frontend developer and team lead from Mogilev, Belarus...",
+        "contributions": [
+          "Led the team, planned architecture, and coordinated development.",
+          "Maintained Git workflows and provided mentorship.",
+          "Implemented critical core functionality and infrastructure."
+        ]
+      },
+      {
+        "name": "Sergey Kudrin",
+        "role": "Frontend Developer",
+        "github": "https://github.com/Kenny-alive/",
+        "photo": "/kudrin.jpg",
+        "bio": "Sergey is a frontend developer from Zelenograd, Russia...",
+        "contributions": [
+          "Created the team presentation and structured the About Us section.",
+          "Proposed improvements and built layout blocks.",
+          "Formulated complex interface tasks for deeper team engagement."
+        ]
+      }
+    ]
   }
 }

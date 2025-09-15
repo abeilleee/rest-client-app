@@ -1,6 +1,6 @@
 'use client';
 
-import { Visibility, VisibilityOff } from '@mui/icons-material';
+import LockIcon from '@mui/icons-material/Lock';
 import {
   Dialog,
   DialogTitle,
@@ -8,18 +8,13 @@ import {
   DialogActions,
   Button,
   TextField,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  IconButton,
-  InputAdornment,
   Box,
+  InputAdornment,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState, useEffect } from 'react';
 import TransitionWrapper from './TransitionWrapper';
-import type { Variable } from './mockVariables';
+import type { Variable } from '@/types/types';
 
 interface VariableDialogProps {
   open: boolean;
@@ -29,29 +24,21 @@ interface VariableDialogProps {
 }
 
 const VariableDialog = ({ open, onClose, onSave, variableToEdit }: VariableDialogProps) => {
-  const [name, setName] = useState(variableToEdit?.name || '');
+  const [key, setKey] = useState(variableToEdit?.key || '');
   const [value, setValue] = useState(variableToEdit?.value || '');
-  const [scope, setScope] = useState<Variable['scope']>(variableToEdit?.scope || 'Global');
-  const [showValue, setShowValue] = useState(false);
 
   const t = useTranslations('VariablesPage');
 
   useEffect(() => {
     if (open) {
-      setName(variableToEdit?.name || '');
+      setKey(variableToEdit?.key || '');
       setValue(variableToEdit?.value || '');
-      setScope(variableToEdit?.scope || 'Global');
-      setShowValue(false);
     }
   }, [open, variableToEdit]);
 
   const handleSave = () => {
-    onSave({
-      id: variableToEdit?.id || Date.now(),
-      name,
-      value,
-      scope,
-    });
+    if (!key.trim() || !value.trim()) return;
+    onSave({ key, value });
     onClose();
   };
 
@@ -61,58 +48,40 @@ const VariableDialog = ({ open, onClose, onSave, variableToEdit }: VariableDialo
       <DialogContent>
         <Box display="flex" flexDirection="column" gap={2}>
           <TextField
-            label={t('name')}
-            value={name}
+            label={t('key')}
+            value={key}
             onChange={(e) => {
-              setName(e.target.value);
+              setKey(e.target.value);
             }}
             fullWidth
             margin="normal"
+            slotProps={{
+              input: {
+                readOnly: !!variableToEdit,
+                style: {
+                  backgroundColor: variableToEdit ? '#f5f5f5' : 'white',
+                  cursor: variableToEdit ? 'not-allowed' : 'text',
+                  paddingRight: variableToEdit ? 32 : undefined,
+                },
+                endAdornment: variableToEdit ? (
+                  <InputAdornment position="end">
+                    <LockIcon fontSize="small" color="disabled" />
+                  </InputAdornment>
+                ) : undefined,
+              },
+            }}
+            helperText={variableToEdit ? t('keyReadOnly') : ''}
           />
 
           <TextField
             label={t('value')}
-            type={showValue ? 'text' : 'password'}
             value={value}
             onChange={(e) => {
               setValue(e.target.value);
             }}
             fullWidth
             margin="normal"
-            variant="outlined"
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => {
-                        setShowValue((prev) => {
-                          return !prev;
-                        });
-                      }}
-                      edge="end"
-                    >
-                      {showValue ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              },
-            }}
           />
-
-          <FormControl fullWidth margin="normal">
-            <InputLabel>{t('scope')}</InputLabel>
-            <Select
-              value={scope}
-              onChange={(e) => {
-                setScope(e.target.value);
-              }}
-              label="Scope"
-            >
-              <MenuItem value="Global">{t('global')}</MenuItem>
-              <MenuItem value="Environment">{t('environment')}</MenuItem>
-            </Select>
-          </FormControl>
         </Box>
       </DialogContent>
 

@@ -1,6 +1,9 @@
 import { Button, Container, Stack, Typography } from '@mui/material';
 import { getLocale, getTranslations } from 'next-intl/server';
+import AboutUs from '@/components/About';
 import { createClient } from '@/utils/supabase/server';
+import enTeam from '../../../messages/en.json';
+import ruTeam from '../../../messages/ru.json';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -15,6 +18,8 @@ export const metadata: Metadata = {
 export default async function Home() {
   const locale = await getLocale();
   const t = await getTranslations('HomePage');
+
+  const teamData = locale === 'ru' ? ruTeam.Team.members : enTeam.Team.members;
 
   const supabase = await createClient();
   const {
@@ -57,6 +62,7 @@ export default async function Home() {
             </Button>
           ))}
         </Stack>
+        <AboutUs members={teamData} />
       </Stack>
     </Container>
   );
