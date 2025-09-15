@@ -1,4 +1,4 @@
-import ClientPage from '@/components/Client';
+import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -9,6 +9,8 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+const ClientPage = dynamic(() => import('@/components/Client'));
 
 export default function Client() {
   return <ClientPage />;

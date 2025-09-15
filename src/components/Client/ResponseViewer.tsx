@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { RESPONSE_TABS_LABEL, STATUS_CODE } from './constants';
 
 type ResponseViewerProps = {
-  data: string;
-  status: number;
+  data: unknown;
+  status: number | undefined;
   msg: string;
 };
 
@@ -19,10 +19,12 @@ export default function ResponseViewer({ data, status, msg }: ResponseViewerProp
     <Paper variant="outlined">
       <Box p={2} display="flex" alignItems="center" gap={2}>
         <Typography variant="h6">{t('response')}</Typography>
-        <Chip
-          label={`${status.toString()} ${msg}`}
-          color={status >= STATUS_CODE.SUCCESS && status < STATUS_CODE.REDIRECT ? 'success' : 'error'}
-        />
+        {status && (
+          <Chip
+            label={`${status.toString()} ${msg}`}
+            color={status >= STATUS_CODE.SUCCESS && status < STATUS_CODE.REDIRECT ? 'success' : 'error'}
+          />
+        )}
       </Box>
       <Tabs
         value={tabValue}
@@ -40,7 +42,7 @@ export default function ResponseViewer({ data, status, msg }: ResponseViewerProp
           multiline
           minRows={8}
           maxRows={12}
-          value={data}
+          value={data ? JSON.stringify(data) : t('noResponseMessage')}
           variant="filled"
           slotProps={{
             htmlInput: {

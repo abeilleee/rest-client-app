@@ -159,7 +159,10 @@
     "generatedCode": "Generated Code",
     "response": "Response",
     "send": "Send",
-    "sending": "Sending..."
+    "sending": "Sending...",
+    "noResponseMessage": "Send a request to get a response",
+    "codeGenerationError": "Error while generating code",
+    "insufficientRequestData": "There are not enough details for the code to be generated (please provide at least a URL)"
   },
   "useVariables": {
     "localStorageError": "Error accessing LocalStorage: {message}",

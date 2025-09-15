@@ -2,50 +2,28 @@
 
 import { Box, Container, Grid, Paper, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useFormState } from '@/hooks';
+import { useSubmitRequest } from '@/hooks/client/useSubmitRequest';
 import BodyEditor from './BodyEditor';
 import CodeGenerator from './CodeGenerator';
-import { HEADER_INITIAL_VALUES, METHODS } from './constants';
 import HeadersEditor from './HeadersEditor';
 import MethodSelector from './MethodSelector';
 import ResponseViewer from './ResponseViewer';
 import SendRequestButton from './SendRequestButton';
 import UrlInput from './UrlInput';
-import type { FieldType, Header } from './HeadersEditor';
-
-const mockResponse = {
-  status: 200,
-  message: 'OK',
-  data: 'data',
-};
+import type { RestRequest } from '@/types';
 
 export default function ClientPage() {
-  const [method, setMethod] = useState(METHODS.GET);
-  const [url, setUrl] = useState('');
-  const [headers, setHeaders] = useState<Header[]>([HEADER_INITIAL_VALUES]);
-  const [body, setBody] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('ClientPage');
-
-  const handleSendRequest = () => {
-    setIsLoading(true);
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
+  const { method, url, headers, body, setMethod, setUrl, setBody, addHeader, updateHeader, deleteHeader } =
+    useFormState();
+  const requestData: RestRequest = {
+    url: url,
+    method: method,
+    headers: Object.fromEntries(headers.map((header) => [header.key, header.value])),
+    body: body,
   };
-
-  const addHeader = () => {
-    setHeaders([...headers, { ...HEADER_INITIAL_VALUES, id: crypto.randomUUID() }]);
-  };
-
-  const updateHeader = (id: string, field: FieldType, newValue: string) => {
-    setHeaders(headers.map((header) => (header.id === id ? { ...header, [field]: newValue } : header)));
-  };
-
-  const deleteHeader = (id: string) => {
-    setHeaders(headers.filter((header) => header.id !== id));
-  };
+  const { response, loading, handleSendRequest } = useSubmitRequest(requestData);
 
   return (
     <Container maxWidth="xl" sx={{ p: 3, flex: 1 }}>
@@ -58,7 +36,13 @@ export default function ClientPage() {
             <Box display="flex" gap={2} mt={1} alignItems="flex-start" sx={{ minHeight: 77 }}>
               <MethodSelector value={method} onChange={setMethod} />
               <UrlInput value={url} onChange={setUrl} />
-              <SendRequestButton isLoading={isLoading} disabled={!url.trim} onClick={handleSendRequest} />
+              <SendRequestButton
+                isLoading={loading}
+                disabled={!url.trim()}
+                onClick={() => {
+                  void handleSendRequest();
+                }}
+              />
             </Box>
           </Grid>
           <Grid size={{ xs: 12 }}>
@@ -73,10 +57,10 @@ export default function ClientPage() {
             <BodyEditor value={body} onChange={setBody} />
           </Grid>
           <Grid size={{ xs: 12 }}>
-            <CodeGenerator />
+            <CodeGenerator requestData={requestData} />
           </Grid>
           <Grid size={{ xs: 12 }}>
-            <ResponseViewer data={mockResponse.data} status={mockResponse.status} msg={mockResponse.message} />
+            <ResponseViewer data={response?.data || ''} status={response?.status} msg={response?.statusText || ''} />
           </Grid>
         </Grid>
       </Paper>

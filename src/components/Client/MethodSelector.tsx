@@ -3,18 +3,19 @@
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { METHODS } from './constants';
+import type { HttpMethod } from '@/types';
 import type { SelectChangeEvent } from '@mui/material';
 
 type MethodSelectorProps = {
-  value: METHODS;
-  onChange: (method: METHODS) => void;
+  value: HttpMethod;
+  onChange: (method: HttpMethod) => void;
 };
 
 export default function MethodSelector({ value, onChange }: MethodSelectorProps) {
   const t = useTranslations('ClientPage');
 
   const handleChange = (event: SelectChangeEvent) => {
-    const currentMethod = event.target.value as METHODS;
+    const currentMethod = event.target.value as HttpMethod;
     onChange(currentMethod);
   };
 

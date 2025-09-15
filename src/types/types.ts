@@ -1,3 +1,4 @@
+import type { Header } from '@/components/Client/HeadersEditor';
 import type { AuthError } from '@supabase/auth-js';
 
 export type SignState = {
@@ -12,6 +13,8 @@ export type Variable = {
 };
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH' | 'HEAD' | 'OPTIONS';
+
+export type RequestHeader = Omit<Header, 'id'>;
 
 export type RestRequest<T = unknown> = {
   url: string;

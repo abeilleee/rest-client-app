@@ -159,7 +159,10 @@
     "generatedCode": "Сгенерированный код",
     "response": "Ответ",
     "send": "Отправить",
-    "sending": "Отправка..."
+    "sending": "Отправка...",
+    "noResponseMessage": "Отправьте запрос, чтобы получить ответ",
+    "codeGenerationError": "Ошибка при генерации кода",
+    "insufficientRequestData": "Недостаточно информации для генерации кода (укажите URL как минимум)"
   },
   "useVariables": {
     "localStorageError": "Ошибка при работе с LocalStorage: {message}",
