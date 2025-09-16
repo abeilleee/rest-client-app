@@ -32,9 +32,11 @@ export type RestResponse<T = unknown> = {
   error?: string;
 };
 
-export type AnalyticsData = {
+export type AnalyticsData<T = unknown> = {
   url: string;
-  method: string;
+  method: HttpMethod;
+  data?: T;
+  headers?: Record<string, string>;
   status: number;
   duration: number;
   request_size: number;
@@ -42,8 +44,8 @@ export type AnalyticsData = {
   error: string | null;
   timestamp: string;
 };
-export type AnalyticsDataAuth = { user_id: string } & AnalyticsData;
-export type AnalyticsTableData = { id: string } & AnalyticsDataAuth;
+export type AnalyticsDataAuth<T> = { user_id: string } & AnalyticsData<T>;
+export type AnalyticsTableData<T> = { id: string } & AnalyticsDataAuth<T>;
 
 export type AnalyticsStats = {
   totalRequests: number;

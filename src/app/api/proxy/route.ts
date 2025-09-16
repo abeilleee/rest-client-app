@@ -49,6 +49,8 @@ export async function POST(req: Request) {
       status: axiosRes.status,
       timestamp: requestTimestamp.toISOString(),
       method: restReq.method,
+      headers: restReq.headers,
+      data: restReq.body ? JSON.parse(restReq.body as string) : null,
       request_size: requestSize,
       response_size: responseSize,
       error: (axiosRes.data as { error?: string }).error ?? null,

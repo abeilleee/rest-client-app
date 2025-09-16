@@ -16,7 +16,7 @@ export async function sendAnalytics(data: AnalyticsData) {
   }
 }
 
-export async function getAnalytics(): Promise<AnalyticsTableData[]> {
+export async function getAnalytics(): Promise<AnalyticsTableData<string>[]> {
   const supabase = await createClient();
   const user = await getCurrentUser();
   const { data, error } = await supabase
@@ -30,7 +30,7 @@ export async function getAnalytics(): Promise<AnalyticsTableData[]> {
     throw new Error(`Failed to fetch analytics: ${error.message}`);
   }
 
-  return data as AnalyticsTableData[];
+  return data as AnalyticsTableData<string>[];
 }
 
 export async function clearAnalytics() {

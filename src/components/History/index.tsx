@@ -7,7 +7,7 @@ import HistoryTable from './HistoryTable';
 import type { AnalyticsTableData } from '@/types/types';
 
 export type HistoryPageProps = {
-  history: AnalyticsTableData[];
+  history: AnalyticsTableData<string>[];
 };
 
 export default function HistoryPage({ history }: HistoryPageProps) {

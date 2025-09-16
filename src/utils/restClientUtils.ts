@@ -20,7 +20,7 @@ export const decode = (base64: string): string => {
   return new TextDecoder().decode(bytes);
 };
 
-export const buildUrl = (data: RestRequest, page = 'client') => {
+export const buildUrl = (data: RestRequest<string>, page = 'client') => {
   const { method, url, body, headers } = data;
 
   if (!url) {
@@ -32,8 +32,9 @@ export const buildUrl = (data: RestRequest, page = 'client') => {
   const encodedUrl = encode(url);
   path += `/${method}/${encodedUrl}`;
 
-  if ((method === METHODS.POST || method === METHODS.PUT || method === METHODS.PATCH) && body) {
-    encodedBody = encode(JSON.stringify(body));
+  // Please check this
+  if (/*(method === METHODS.POST || method === METHODS.PUT || method === METHODS.PATCH) &&*/ body) {
+    encodedBody = encode(body);
     path += `/${encodedBody}`;
   }
 

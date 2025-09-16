@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { LANGUAGES } from '@/components/Client/constants';
-import { useNotifications, useVariables } from '@/hooks';
+import { useNotifications, useVariablesContext } from '@/hooks';
 import { generateSnippet } from '@/utils/generateSnippet';
 import type { RestRequest } from '@/types';
 import type { GenerateSnippetOptions } from '@/utils/generateSnippet';
@@ -41,7 +41,7 @@ export const useCodeGenerator = ({ requestData, tabValue }: UseCodeGeneratorProp
   const [generatedCode, setGeneratedCode] = useState('');
   const [languageSyntax, setLanguageSyntax] = useState('curl');
   const { showError } = useNotifications();
-  const { applyVariables, applyFormVariables } = useVariables();
+  const { applyVariables, applyFormVariables } = useVariablesContext();
   const t = useTranslations('ClientPage');
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export const useCodeGenerator = ({ requestData, tabValue }: UseCodeGeneratorProp
 
     const body = requestData.body;
     const replacedData = applyFormVariables(
-      { url: requestData.url, headers: requestData.headers, body: { body } },
+      { url: requestData.url, headers: requestData.headers, body: body as string },
       applyVariables,
     );
 

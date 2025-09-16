@@ -1,10 +1,11 @@
 import { Box, Chip } from '@mui/material';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getFormatedDate } from '@/utils/dateFormate';
+import { buildUrl } from '@/utils/restClientUtils';
 import type { AnalyticsTableData } from '@/types/types';
 
 interface HistoryTableProps {
-  rows: AnalyticsTableData[];
+  rows: AnalyticsTableData<string>[];
 }
 
 export default async function HistoryTable({ rows }: HistoryTableProps) {
@@ -70,7 +71,7 @@ export default async function HistoryTable({ rows }: HistoryTableProps) {
 }
 
 type HistoryItemProps = {
-  row: AnalyticsTableData;
+  row: AnalyticsTableData<string>;
   isLastRow?: boolean;
 };
 
@@ -116,6 +117,13 @@ async function HistoryItem({ row, isLastRow = false }: HistoryItemProps) {
     row.response_size,
   ];
 
+  const url = buildUrl({
+    url: row.url,
+    method: row.method,
+    body: row.data ? JSON.stringify(row.data) : '',
+    headers: row.headers,
+  });
+
   return (
     <Box
       component={'a'}
@@ -136,7 +144,7 @@ async function HistoryItem({ row, isLastRow = false }: HistoryItemProps) {
           },
         }),
       }}
-      href={`/${locale}/client/`}
+      href={`/${locale}/${url || 'client'}`}
     >
       {cellData.map((data, index) => (
         <Box key={index} sx={cellStyles}>

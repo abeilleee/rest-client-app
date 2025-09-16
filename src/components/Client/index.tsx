@@ -17,13 +17,13 @@ export default function ClientPage() {
   const t = useTranslations('ClientPage');
   const { method, url, headers, body, setMethod, setUrl, setBody, addHeader, updateHeader, deleteHeader } =
     useFormState();
-  const requestData: RestRequest = {
+  const requestData: RestRequest<string> = {
     url: url,
     method: method,
     headers: Object.fromEntries(headers.map((header) => [header.key, header.value])),
     body: body,
   };
-  const { response, loading, handleSendRequest } = useSubmitRequest(requestData);
+  const { response, loading, handleSendRequest } = useSubmitRequest();
 
   return (
     <Container maxWidth="xl" sx={{ p: 3, flex: 1 }}>
@@ -40,7 +40,7 @@ export default function ClientPage() {
                 isLoading={loading}
                 disabled={!url.trim()}
                 onClick={() => {
-                  void handleSendRequest();
+                  void handleSendRequest(requestData);
                 }}
               />
             </Box>

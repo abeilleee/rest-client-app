@@ -86,11 +86,14 @@ export function useVariables() {
   type RestForm = {
     url: string;
     headers?: Record<string, string>;
-    body?: Record<string, unknown>;
+    body?: string;
   };
 
   const applyFormVariables = useCallback((form: RestForm, apply: (s: string) => string | null): RestForm => {
-    const applyString = (val: string) => apply(val) ?? val;
+    const applyString = (val: string) => {
+      if (typeof val !== 'string') return val;
+      return apply(val) ?? val;
+    };
 
     const url = applyString(form.url);
 
@@ -98,19 +101,19 @@ export function useVariables() {
     if (form.headers) {
       headers = {};
       for (const [k, v] of Object.entries(form.headers)) {
-        headers[applyString(k)] = applyString(v);
+        const appliedKey = applyString(k);
+        const appliedValue = applyString(v);
+        if (typeof appliedKey === 'string' && typeof appliedValue === 'string') {
+          headers[appliedKey] = appliedValue;
+        }
       }
     }
 
-    let body: Record<string, unknown> | undefined = form.body;
-    if (form.body) {
-      try {
-        const replaced = apply(JSON.stringify(form.body));
-        if (replaced) {
-          body = JSON.parse(replaced) as Record<string, unknown>;
-        }
-      } catch {
-        /* empty */
+    let body: string | undefined = form.body;
+    if (form.body && typeof form.body === 'string') {
+      const appliedBody = apply(form.body);
+      if (appliedBody !== null) {
+        body = appliedBody;
       }
     }
 
