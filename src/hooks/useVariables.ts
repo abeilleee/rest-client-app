@@ -1,21 +1,38 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { useNotifications } from '@/hooks/useNotifications';
+import { useSupabaseUser } from '@/hooks/useSupabaseUser';
 import type { Variable } from '@/types/types';
 
 const STORAGE_KEY = 'rest-client-vars';
 const VARIABLE_REGEX = /\{\{\s*([\p{L}\p{N}_-]+)\s*\}\}/gu;
 
+type StorageShape = Record<string, Variable[]>;
+
 export function useVariables() {
   const t = useTranslations('useVariables');
   const { showError } = useNotifications();
+  const { userId } = useSupabaseUser();
 
-  const [variables, setVariables] = useLocalStorage<Variable[]>(STORAGE_KEY, [], (err) => {
+  const [storage, setStorage] = useLocalStorage<StorageShape>(STORAGE_KEY, {}, (err) => {
     showError(t('localStorageError', { message: (err as Error).message }));
   });
+
+  const currentUserId = userId ?? 'guest';
+
+  const variables = useMemo(() => storage[currentUserId] ?? [], [storage, currentUserId]);
+
+  const setVariablesForUser = useCallback(
+    (vars: Variable[]) => {
+      const newStorage: StorageShape = { ...storage };
+      newStorage[currentUserId] = vars;
+      setStorage(newStorage);
+    },
+    [currentUserId, storage, setStorage],
+  );
 
   const [loading, setLoading] = useState(true);
 
@@ -37,28 +54,28 @@ export function useVariables() {
         showError(t('keyAlreadyExists', { key }));
         return;
       }
-      setVariables([...variables, { key, value }]);
+      setVariablesForUser([...variables, { key, value }]);
     },
-    [variables, setVariables, showError, t],
+    [variables, setVariablesForUser, showError, t],
   );
 
   const updateVariable = useCallback(
     (key: string, value: string) => {
-      setVariables(variables.map((v) => (v.key === key ? { ...v, value } : v)));
+      setVariablesForUser(variables.map((v) => (v.key === key ? { ...v, value } : v)));
     },
-    [variables, setVariables],
+    [variables, setVariablesForUser],
   );
 
   const removeVariable = useCallback(
     (key: string) => {
-      setVariables(variables.filter((v) => v.key !== key));
+      setVariablesForUser(variables.filter((v) => v.key !== key));
     },
-    [variables, setVariables],
+    [variables, setVariablesForUser],
   );
 
   const clearVariables = useCallback(() => {
-    setVariables([]);
-  }, [setVariables]);
+    setVariablesForUser([]);
+  }, [setVariablesForUser]);
 
   const applyVariables = useCallback(
     (input: string): string | null => {
