@@ -1,8 +1,7 @@
 import type { Header } from '@/components/Client/HeadersEditor';
-import type { AuthError } from '@supabase/auth-js';
 
-export type SignState = {
-  error: AuthError | null;
+export type ActionState = {
+  errorMessage: string | null;
 };
 
 export type AuthMode = 'signIn' | 'signUp';

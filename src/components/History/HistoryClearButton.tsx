@@ -5,11 +5,11 @@ import { useTranslations } from 'next-intl';
 import { startTransition, useActionState, useEffect } from 'react';
 import { clearAnalyticsAction } from '@/app/actions';
 import { useNotifications } from '@/hooks/useNotifications';
-import type { SignState } from '@/types/types';
+import type { ActionState } from '@/types/types';
 import type { FormEvent } from 'react';
 
-const initialState: SignState = {
-  error: null,
+const initialState: ActionState = {
+  errorMessage: null,
 };
 
 export default function HistoryClearButton() {
@@ -25,10 +25,10 @@ export default function HistoryClearButton() {
   };
 
   useEffect(() => {
-    if (state.error?.message) {
-      showError(state.error.message);
+    if (state.errorMessage) {
+      showError(state.errorMessage);
     }
-  }, [showError, state.error?.message]);
+  }, [showError, state.errorMessage]);
 
   return (
     <form onSubmit={onSubmit}>

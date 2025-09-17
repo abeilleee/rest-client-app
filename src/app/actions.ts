@@ -4,9 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { clearAnalytics } from '@/utils/supabase/analytics';
 import { createClient } from '@/utils/supabase/server';
-import type { SignState, AuthMode } from '@/types/types';
+import type { ActionState, AuthMode } from '@/types/types';
 
-async function handleAuth(mode: AuthMode, _prevState: SignState, formData: FormData): Promise<SignState> {
+async function handleAuth(mode: AuthMode, _prevState: ActionState, formData: FormData): Promise<ActionState> {
   const supabase = await createClient();
 
   const credentials = {
@@ -22,25 +22,25 @@ async function handleAuth(mode: AuthMode, _prevState: SignState, formData: FormD
   const { error } = await authMethods[mode](credentials);
 
   if (error) {
-    return { error };
+    return { errorMessage: error.message };
   }
 
   const locale = await getLocale();
   revalidatePath('/', 'layout');
   revalidatePath(`/${locale}`, 'layout');
 
-  return { error: null };
+  return { errorMessage: null };
 }
 
-export async function signIn(prevState: SignState, formData: FormData) {
+export async function signIn(prevState: ActionState, formData: FormData) {
   return handleAuth('signIn', prevState, formData);
 }
 
-export async function signUp(prevState: SignState, formData: FormData) {
+export async function signUp(prevState: ActionState, formData: FormData) {
   return handleAuth('signUp', prevState, formData);
 }
 
-export async function signOut() {
+export async function signOut(): Promise<ActionState> {
   const supabase = await createClient();
 
   const {
@@ -49,26 +49,26 @@ export async function signOut() {
 
   if (user) {
     const { error } = await supabase.auth.signOut();
-    if (error) return { error };
+    if (error) return { errorMessage: error.message };
   }
 
   const locale = await getLocale();
   revalidatePath('/', 'layout');
   revalidatePath(`/${locale}`, 'layout');
 
-  return { error: null };
+  return { errorMessage: null };
 }
 
-export async function clearAnalyticsAction() {
+export async function clearAnalyticsAction(): Promise<ActionState> {
   try {
     await clearAnalytics();
     const locale = await getLocale();
     revalidatePath('/', 'layout');
     revalidatePath(`/${locale}`, 'layout');
 
-    return { error: null };
+    return { errorMessage: null };
   } catch (error) {
-    if (error instanceof Error) return { error };
-    return { error: { message: 'Failed to clear analytics' } };
+    if (error instanceof Error) return { errorMessage: error.message };
+    return { errorMessage: 'Failed to clear analytics' };
   }
 }

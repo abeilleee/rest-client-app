@@ -10,15 +10,15 @@ import { createClient } from '@/utils/supabase/client';
 import { signScheme } from '@/utils/validation';
 import PasswordField from './PasswordField';
 import type { AuthPageProps } from './';
-import type { SignState } from '@/types/types';
+import type { ActionState } from '@/types/types';
 import type { SignFormData } from '@/utils/validation';
 
 type AuthFormProps = {
-  formAction: (prevState: SignState, formData: FormData) => Promise<SignState>;
+  formAction: (prevState: ActionState, formData: FormData) => Promise<ActionState>;
 } & AuthPageProps;
 
-const initialState: SignState = {
-  error: null,
+const initialState: ActionState = {
+  errorMessage: null,
 };
 
 export default function AuthForm({ mode, formAction }: AuthFormProps) {
@@ -56,10 +56,10 @@ export default function AuthForm({ mode, formAction }: AuthFormProps) {
   };
 
   useEffect(() => {
-    if (state.error?.message) {
-      showError(state.error.message);
+    if (state.errorMessage) {
+      showError(state.errorMessage);
     }
-  }, [showError, state.error?.message]);
+  }, [showError, state.errorMessage]);
 
   return (
     <Stack

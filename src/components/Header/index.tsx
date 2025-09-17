@@ -12,7 +12,6 @@ import { useSignOutRedirect } from '@/hooks/useSignOutRedirect';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/utils/supabase/client';
 import LocaleSelector from './LocaleSelector';
-import type { SignState } from '@/types/types';
 import type { FormEvent, PropsWithChildren } from 'react';
 
 type HeaderProps = {
@@ -52,8 +51,8 @@ function ElevationScroll({ window, children }: PropsWithChildren<ElevationProps>
   );
 }
 
-const initialState: SignState = {
-  error: null,
+const initialState = {
+  errorMessage: null,
 };
 
 export default function Header({ isAuth, window }: HeaderProps) {
@@ -73,10 +72,10 @@ export default function Header({ isAuth, window }: HeaderProps) {
   };
 
   useEffect(() => {
-    if (state.error?.message) {
-      showError(state.error.message);
+    if (state.errorMessage) {
+      showError(state.errorMessage);
     }
-  }, [showError, state.error?.message]);
+  }, [showError, state.errorMessage]);
 
   return (
     <ElevationScroll window={window}>
