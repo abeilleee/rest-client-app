@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Button, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { startTransition, useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNotifications } from '@/hooks/useNotifications';
 import { createClient } from '@/utils/supabase/client';
@@ -23,6 +23,7 @@ const initialState: ActionState = {
 
 export default function AuthForm({ mode, formAction }: AuthFormProps) {
   const [state, formActionUse, pending] = useActionState(formAction, initialState);
+  const [hasErrorBeenShown, setHasErrorBeenShown] = useState(false);
   const t = useTranslations('Auth.AuthForm');
   const { showError } = useNotifications();
   const {
@@ -52,14 +53,18 @@ export default function AuthForm({ mode, formAction }: AuthFormProps) {
     });
     startTransition(() => {
       formActionUse(formData);
+      setHasErrorBeenShown(false);
     });
   };
 
   useEffect(() => {
-    if (state.errorMessage) {
-      showError(state.errorMessage);
+    if (!pending && state.errorMessage && !hasErrorBeenShown) {
+      if (state.errorMessage === 'Invalid login credentials') showError(t('invalidCredentials'));
+      else if (state.errorMessage === 'User already registered') showError(t('alreadyRegistered'));
+      else showError(state.errorMessage);
+      setHasErrorBeenShown(true);
     }
-  }, [showError, state.errorMessage]);
+  }, [state.errorMessage, hasErrorBeenShown, showError, pending, t]);
 
   return (
     <Stack

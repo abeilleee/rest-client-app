@@ -31,7 +31,8 @@
       "status": "Статус",
       "latency": "Задержка (мс)",
       "reqSize": "Размер запроса (Б)",
-      "respSize": "Размер ответа (Б)"
+      "respSize": "Размер ответа (Б)",
+      "error": "Детали ошибки"
     },
     "AnalyticsDashboard": {
       "RequestMetrics": {
@@ -113,6 +114,8 @@
       "forgotPassword": "Забыли пароль?",
       "signIn": "Войти",
       "signUp": "Регистрация",
+      "invalidCredentials": "Неверные учетные данные для входа",
+      "alreadyRegistered": "Пользователь уже зарегистрирован",
       "errors": {
         "email": "Введите корректный email",
         "password": "Введите корректный пароль "

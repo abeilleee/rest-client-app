@@ -11,7 +11,16 @@ interface HistoryTableProps {
 export default async function HistoryTable({ rows }: HistoryTableProps) {
   const t = await getTranslations('HistoryPage.HistoryTable');
 
-  const headers = [t('timestamp'), t('method'), t('url'), t('status'), t('latency'), t('reqSize'), t('respSize')];
+  const headers = [
+    t('timestamp'),
+    t('method'),
+    t('url'),
+    t('latency'),
+    t('reqSize'),
+    t('respSize'),
+    t('status'),
+    t('error'),
+  ];
 
   return (
     <Box
@@ -20,6 +29,7 @@ export default async function HistoryTable({ rows }: HistoryTableProps) {
         overflow: 'hidden',
         border: '1px solid var(--mui-palette-divider)',
         boxShadow: 1,
+        overflowX: 'scroll',
       }}
     >
       <Box
@@ -111,16 +121,17 @@ async function HistoryItem({ row, isLastRow = false }: HistoryItemProps) {
     getFormatedDate(row.timestamp, locale),
     getMethodChip(row.method),
     row.url,
-    getStatusChip(row.status),
     row.duration.toString(),
     row.request_size,
     row.response_size,
+    getStatusChip(row.status),
+    row.error,
   ];
 
   const url = buildUrl({
     url: row.url,
     method: row.method,
-    body: row.data ? JSON.stringify(row.data) : '',
+    body: row.data ? row.data : '',
     headers: row.headers,
   });
 

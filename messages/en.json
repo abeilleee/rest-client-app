@@ -31,7 +31,8 @@
       "status": "Status",
       "latency": "Latency (ms)",
       "reqSize": "Req Size (B)",
-      "respSize": "Resp Size (B)"
+      "respSize": "Resp Size (B)",
+      "error": "Error Details"
     },
     "AnalyticsDashboard": {
       "RequestMetrics": {
@@ -113,6 +114,8 @@
       "forgotPassword": "Forgot password?",
       "signIn": "Sign In",
       "signUp": "Sign Up",
+      "invalidCredentials": "Invalid login credentials",
+      "alreadyRegistered": "User already registered",
       "errors": {
         "email": "Please enter a valid email",
         "password": "Please enter a valid password"

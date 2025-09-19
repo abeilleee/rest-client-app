@@ -5,11 +5,11 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import useScrollTrigger from '@mui/material/useScrollTrigger';
 import { useTranslations } from 'next-intl';
-import { startTransition, useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 import { signOut } from '@/app/actions';
 import { useNotifications } from '@/hooks/useNotifications';
 import { useSignOutRedirect } from '@/hooks/useSignOutRedirect';
-import { Link } from '@/i18n/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { createClient } from '@/utils/supabase/client';
 import LocaleSelector from './LocaleSelector';
 import type { FormEvent, PropsWithChildren } from 'react';
@@ -57,8 +57,10 @@ const initialState = {
 
 export default function Header({ isAuth, window }: HeaderProps) {
   const [state, formAction, pending] = useActionState(signOut, initialState);
+  const [hasErrorBeenShown, setHasErrorBeenShown] = useState(false);
   const t = useTranslations('Header');
   const { showError } = useNotifications();
+  const router = useRouter();
 
   useSignOutRedirect();
   const supabase = createClient();
@@ -68,21 +70,33 @@ export default function Header({ isAuth, window }: HeaderProps) {
     await supabase.auth.signOut();
     startTransition(() => {
       formAction();
+      setHasErrorBeenShown(false);
     });
   };
 
   useEffect(() => {
-    if (state.errorMessage) {
+    if (!pending && state.errorMessage && !hasErrorBeenShown) {
       showError(state.errorMessage);
+      setHasErrorBeenShown(true);
     }
-  }, [showError, state.errorMessage]);
+  }, [state.errorMessage, hasErrorBeenShown, showError, pending]);
+
+  const handleLinkClick = (route: string) => {
+    router.push(route);
+    router.refresh();
+  };
 
   return (
     <ElevationScroll window={window}>
       <Toolbar>
         <Stack maxWidth="xl" flex={1} direction="row" gap={2} justifyContent="space-between" marginX="auto">
           <Stack direction="row" gap={2} alignItems="center">
-            <Button component={Link} href="/" sx={{ display: 'flex' }}>
+            <Button
+              onClick={() => {
+                handleLinkClick('/');
+              }}
+              sx={{ display: 'flex' }}
+            >
               <Box
                 component="img"
                 src="/logo.svg"
@@ -93,13 +107,31 @@ export default function Header({ isAuth, window }: HeaderProps) {
 
             {isAuth && (
               <Stack direction="row" gap={2} alignItems="center">
-                <Button size="large" variant="contained" component={Link} href="/client">
+                <Button
+                  size="large"
+                  variant="contained"
+                  onClick={() => {
+                    handleLinkClick('/client');
+                  }}
+                >
                   {t('client')}
                 </Button>
-                <Button size="large" variant="contained" component={Link} href="/history">
+                <Button
+                  size="large"
+                  variant="contained"
+                  onClick={() => {
+                    handleLinkClick('/history');
+                  }}
+                >
                   {t('history')}
                 </Button>
-                <Button size="large" variant="contained" component={Link} href="/variables">
+                <Button
+                  size="large"
+                  variant="contained"
+                  onClick={() => {
+                    handleLinkClick('/variables');
+                  }}
+                >
                   {t('variables')}
                 </Button>
               </Stack>
@@ -110,7 +142,13 @@ export default function Header({ isAuth, window }: HeaderProps) {
             <Stack direction="row" gap={2} alignItems="center">
               {isAuth ? (
                 <>
-                  <Button size="large" variant="contained" component={Link} href="/">
+                  <Button
+                    size="large"
+                    variant="contained"
+                    onClick={() => {
+                      handleLinkClick('/');
+                    }}
+                  >
                     {t('mainPage')}
                   </Button>
                   <form onSubmit={(event) => void onSubmit(event)}>
@@ -121,10 +159,22 @@ export default function Header({ isAuth, window }: HeaderProps) {
                 </>
               ) : (
                 <>
-                  <Button size="large" variant="contained" component={Link} href="/signin">
+                  <Button
+                    size="large"
+                    variant="contained"
+                    onClick={() => {
+                      handleLinkClick('/signin');
+                    }}
+                  >
                     {t('signIn')}
                   </Button>
-                  <Button size="large" variant="contained" component={Link} href="/signup">
+                  <Button
+                    size="large"
+                    variant="contained"
+                    onClick={() => {
+                      handleLinkClick('/signup');
+                    }}
+                  >
                     {t('signUp')}
                   </Button>
                 </>

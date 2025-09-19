@@ -2,7 +2,7 @@
 
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { startTransition, useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 import { clearAnalyticsAction } from '@/app/actions';
 import { useNotifications } from '@/hooks/useNotifications';
 import type { ActionState } from '@/types/types';
@@ -14,6 +14,7 @@ const initialState: ActionState = {
 
 export default function HistoryClearButton() {
   const [state, formAction, pending] = useActionState(clearAnalyticsAction, initialState);
+  const [hasErrorBeenShown, setHasErrorBeenShown] = useState(false);
   const { showError } = useNotifications();
   const t = useTranslations('HistoryPage');
 
@@ -21,14 +22,16 @@ export default function HistoryClearButton() {
     event.preventDefault();
     startTransition(() => {
       formAction();
+      setHasErrorBeenShown(false);
     });
   };
 
   useEffect(() => {
-    if (state.errorMessage) {
+    if (!pending && state.errorMessage && !hasErrorBeenShown) {
       showError(state.errorMessage);
+      setHasErrorBeenShown(true);
     }
-  }, [showError, state.errorMessage]);
+  }, [state.errorMessage, hasErrorBeenShown, showError, pending]);
 
   return (
     <form onSubmit={onSubmit}>

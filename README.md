@@ -1,13 +1,13 @@
 # REST Client App
 
-A lightweight REST client inspired by **Postman**, built with **Next.js (App Router)**, **Firebase**, and **MUI**.  
+A lightweight REST client inspired by **Postman**, built with **Next.js (App Router)**, **Supabase**, and **MUI**.  
 The app allows users to send HTTP requests, manage authentication, view request history, and generate code snippets for various programming languages.
 
 ## Tech Stack
 
 - **Framework**: [Next.js (App Router)](https://nextjs.org/docs/app)
 - **UI Library**: [Material UI (MUI)](https://mui.com/)
-- **Authentication & Database**: [Firebase](https://firebase.google.com/)
+- **Authentication & Database**: [Supabase](https://supabase.com/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Testing**: Jest + React Testing Library (80%+ coverage required)
 - **Code Quality**: ESLint + Prettier + Husky hooks
@@ -29,9 +29,9 @@ cd rest-client-app
 npm install
 ```
 
-### 3. Configure Firebase
+### 3. Configure Supabase
 
-Create a .env.local file and add your Firebase configuration
+Create a .env.local file and add your Supabase configuration
 
 ### 4. Run the development server
 

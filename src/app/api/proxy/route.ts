@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { NextResponse } from 'next/server';
+import { isErrorStatus, extractErrorMessage } from '@/utils/errorExtractor';
 import { logServerError } from '@/utils/logger';
 import { sendAnalytics } from '@/utils/supabase/analytics';
 import { restRequestSchema } from '@/utils/validation';
@@ -50,10 +51,10 @@ export async function POST(req: Request) {
       timestamp: requestTimestamp.toISOString(),
       method: restReq.method,
       headers: restReq.headers,
-      data: restReq.body ? JSON.parse(restReq.body as string) : null,
+      data: restReq.body ? restReq.body : null,
       request_size: requestSize,
       response_size: responseSize,
-      error: (axiosRes.data as { error?: string }).error ?? null,
+      error: isErrorStatus(axiosRes.status) ? extractErrorMessage(axiosRes.data) : null,
       url: restReq.url,
     };
 
