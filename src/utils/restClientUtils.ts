@@ -1,6 +1,10 @@
 import { METHODS } from '@/components/Client/constants';
-import type { HttpMethod, RestRequest } from '@/types/types';
+import type { RestRequest } from '@/types/types';
 import type { ParamValue } from 'next/dist/server/request/params';
+
+export const isValidMethod = (value: string) => {
+  return Object.keys(METHODS).includes(value.toUpperCase());
+};
 
 const encode = (str: string): string => {
   const encoder = new TextEncoder();
@@ -20,7 +24,7 @@ export const decode = (base64: string): string => {
   return new TextDecoder().decode(bytes);
 };
 
-export const buildUrl = (data: RestRequest<string>, page = 'client') => {
+export const buildUrl = (data: RestRequest, page = 'client') => {
   const { method, url, body, headers } = data;
 
   if (!url) {
@@ -32,8 +36,7 @@ export const buildUrl = (data: RestRequest<string>, page = 'client') => {
   const encodedUrl = encode(url);
   path += `/${method}/${encodedUrl}`;
 
-  // Please check this
-  if (/*(method === METHODS.POST || method === METHODS.PUT || method === METHODS.PATCH) &&*/ body) {
+  if (body) {
     encodedBody = encode(body);
     path += `/${encodedBody}`;
   }
@@ -51,35 +54,15 @@ export const buildUrl = (data: RestRequest<string>, page = 'client') => {
 };
 
 export const parseUrl = (params: ParamValue, searchParams: URLSearchParams) => {
-  const initialValues = {
-    currentMethod: METHODS.GET,
-    decodedUrl: '',
-    decodedBody: '',
-    currentHeaders: {},
-  };
-
   if (!params) {
-    return initialValues;
+    return null;
   }
 
   const [method, url, body] = params;
-  const currentMethod = method as HttpMethod;
-  let decodedUrl: string | null = null;
-  let decodedBody: string | null = null;
-
-  // try {
-  decodedUrl = url ? decode(url) : initialValues.decodedUrl;
-  // } catch () {
-  //   redirect('/not-found');
-  // }
-
-  // try {
-  decodedBody = body ? decode(body) : initialValues.decodedBody;
-  // } catch () {
-  //   redirect('/not-found');
-  // }
-
-  const currentHeaders: Record<string, string> = initialValues.currentHeaders;
+  const currentMethod = method.toUpperCase();
+  const decodedUrl = url ? decode(url) : '';
+  const decodedBody = body ? decode(body) : '';
+  const currentHeaders: Record<string, string> = {};
 
   searchParams.forEach((value, key) => {
     const decodedValue = decodeURIComponent(value);
@@ -87,9 +70,9 @@ export const parseUrl = (params: ParamValue, searchParams: URLSearchParams) => {
   });
 
   return {
-    currentMethod,
-    decodedUrl,
-    decodedBody,
-    currentHeaders,
-  };
+    method: currentMethod,
+    url: decodedUrl,
+    body: decodedBody,
+    headers: currentHeaders,
+  } as RestRequest;
 };

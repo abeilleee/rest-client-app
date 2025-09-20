@@ -153,6 +153,7 @@
     "urlLabel": "Request URL",
     "urlPlaceholder": "Enter request URL",
     "errorMsg": "URL is required",
+    "incorrectUrl": "Incorrect URL",
     "addHeader": "+ Add Header",
     "key": "key",
     "value": "value",
@@ -165,7 +166,10 @@
     "sending": "Sending...",
     "noResponseMessage": "Send a request to get a response",
     "codeGenerationError": "Error while generating code",
-    "insufficientRequestData": "There are not enough details for the code to be generated (please provide at least a URL)"
+    "insufficientRequestData": "There are not enough details for the code to be generated (please provide at least a URL)",
+    "incorrectURLError": "The URL provided contains improperly encoded data and could not be processed. Please try again.",
+    "generateCode": "Generate code",
+    "clickGenerateButton": "Click generate button to see the result"
   },
   "useVariables": {
     "localStorageError": "Error accessing LocalStorage: {message}",

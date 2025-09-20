@@ -1,18 +1,20 @@
 'use client';
 
-import { Box, Chip, Paper, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { Box, Chip, Paper, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { RESPONSE_TABS_LABEL, STATUS_CODE } from './constants';
+import RocketLoader from '@/components/RocketLoader';
+import { STATUS_CODE } from './constants';
+import ResponseEditor from './ResponseEditor';
+import type { RestResponse } from '@/types';
 
 type ResponseViewerProps = {
-  data: unknown;
+  data: RestResponse | null;
   status: number | undefined;
   msg: string;
+  loading: boolean;
 };
 
-export default function ResponseViewer({ data, status, msg }: ResponseViewerProps) {
-  const [tabValue, setTabValue] = useState(0);
+export default function ResponseViewer({ data, status, msg, loading }: ResponseViewerProps) {
   const t = useTranslations('ClientPage');
 
   return (
@@ -26,31 +28,8 @@ export default function ResponseViewer({ data, status, msg }: ResponseViewerProp
           />
         )}
       </Box>
-      <Tabs
-        value={tabValue}
-        onChange={(_, idx: number) => {
-          setTabValue(idx);
-        }}
-      >
-        {RESPONSE_TABS_LABEL.map((label, idx) => (
-          <Tab key={idx} label={label} />
-        ))}
-      </Tabs>
-      <Box p={2}>
-        <TextField
-          fullWidth
-          multiline
-          minRows={8}
-          maxRows={12}
-          value={data ? JSON.stringify(data) : t('noResponseMessage')}
-          variant="filled"
-          slotProps={{
-            htmlInput: {
-              readOnly: true,
-              style: { fontFamily: 'monospace', fontSize: '0.8rem' },
-            },
-          }}
-        />
+      <Box sx={{ height: 400, overflow: 'hidden' }}>
+        {loading ? <RocketLoader /> : <ResponseEditor data={data?.data} />}
       </Box>
     </Paper>
   );

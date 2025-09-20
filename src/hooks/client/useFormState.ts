@@ -1,22 +1,28 @@
 import { useState } from 'react';
-import { useHeaders } from './useHeaders';
-import { useUrlParams } from './useUrlParams';
+import { METHODS } from '@/components/Client/constants';
+import { useUrlParams, useHeaders } from '@/hooks';
+import type { HttpMethod } from '@/types';
 
 export const useFormState = () => {
-  const { currentMethod, decodedUrl, decodedBody, decodedHeaders } = useUrlParams();
-  const [method, setMethod] = useState(currentMethod);
-  const [url, setUrl] = useState(decodedUrl);
-  const { headers, addHeader, updateHeader, deleteHeader, setHeaders } = useHeaders(decodedHeaders);
-  const [body, setBody] = useState(decodedBody);
+  const { method, url, body: decodedBody, headers: decodedHeaders } = useUrlParams();
+  const initialValues = {
+    method: method || (METHODS.GET as HttpMethod),
+    url: url || '',
+    body: decodedBody || '',
+    headers: decodedHeaders,
+  };
+  const [currentMethod, setCurrentMethod] = useState(initialValues.method);
+  const [currentRequestUrl, setCurrentRequestUrl] = useState(initialValues.url);
+  const { headers, addHeader, updateHeader, deleteHeader } = useHeaders(initialValues.headers);
+  const [body, setBody] = useState(initialValues.body);
 
   return {
-    method,
-    url,
+    currentMethod,
+    currentRequestUrl,
     headers,
     body,
-    setMethod,
-    setUrl,
-    setHeaders,
+    setCurrentMethod,
+    setCurrentRequestUrl,
     setBody,
     addHeader,
     updateHeader,

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-const ClientPage = dynamic(() => import('@/components/Client'));
+const ClientPage = dynamic(() => import('@/components/Client/ClientPage'));
 
 export default function Client() {
   return <ClientPage />;

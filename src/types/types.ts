@@ -15,11 +15,11 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH' | 'HEAD' | 
 
 export type RequestHeader = Omit<Header, 'id'>;
 
-export type RestRequest<T = unknown> = {
+export type RestRequest = {
   url: string;
   method: HttpMethod;
   headers?: Record<string, string>;
-  body?: T;
+  body?: string;
 };
 
 export type RestResponse<T = unknown> = {

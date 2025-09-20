@@ -1,6 +1,5 @@
 export const HEADER_INITIAL_VALUES = { id: '1', key: '', value: '' };
 export const TABS_LABEL = ['JSON', 'Plain Text'];
-export const RESPONSE_TABS_LABEL = ['Raw JSON', 'Pretty JSON'];
 export const SPACE = 4;
 
 export enum METHODS {

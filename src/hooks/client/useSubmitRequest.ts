@@ -11,7 +11,7 @@ export const useSubmitRequest = () => {
   const { response, error, loading, sendRequest } = useRestClient();
 
   const handleSendRequest = useCallback(
-    async ({ url, method, headers, body }: RestRequest<string>) => {
+    async ({ url, method, headers, body }: RestRequest) => {
       const formToApplyVariables = {
         method,
         url,

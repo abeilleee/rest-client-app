@@ -153,6 +153,7 @@
     "urlLabel": "URL запроса",
     "urlPlaceholder": "Введите URL запроса",
     "errorMsg": "Необходимо указать URL-адрес",
+    "incorrectUrl": "Некорректный URL-адрес",
     "addHeader": "+ Добавить заголовок",
     "key": "Ключ",
     "value": "Значение",
@@ -165,7 +166,10 @@
     "sending": "Отправка...",
     "noResponseMessage": "Отправьте запрос, чтобы получить ответ",
     "codeGenerationError": "Ошибка при генерации кода",
-    "insufficientRequestData": "Недостаточно информации для генерации кода (укажите URL как минимум)"
+    "insufficientRequestData": "Недостаточно информации для генерации кода (укажите URL как минимум)",
+    "incorrectURLError": "Введенный URL содержит некорректно закодированные данные и не может быть обработан. Пожалуйста, попробуйте снова.",
+    "generateCode": "Сгенерировать код",
+    "clickGenerateButton": "Нажмите кнопку 'сгенерировать код'"
   },
   "useVariables": {
     "localStorageError": "Ошибка при работе с LocalStorage: {message}",

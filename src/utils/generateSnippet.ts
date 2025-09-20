@@ -6,7 +6,7 @@ export interface GenerateSnippetOptions<L extends LanguageKey> {
   url: string;
   method?: string;
   headers?: Record<string, string>;
-  body?: unknown;
+  body?: string;
   language: L;
   variant: VariantKey<L>;
 }
@@ -27,7 +27,7 @@ export function generateSnippet<L extends LanguageKey>({
       body: body
         ? {
             mode: 'raw',
-            raw: JSON.stringify(body, null, 2),
+            raw: body,
           }
         : undefined,
     });
