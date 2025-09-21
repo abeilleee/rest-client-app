@@ -193,11 +193,11 @@
         "role": "Frontend Developer",
         "github": "https://github.com/abeilleee",
         "photo": "/honeybee.jpg",
-        "bio": "Mayya is our expert at turning bugs into features and coffee into code. She loves bees, so her software is always buzzing 🐝.",
+        "bio": "Mayya is a frontend developer from Moscow, Russia...",
         "contributions": [
-          "Made the 'Send' button actually send requests (yes, it was harder than it sounds).",
-          "Added so many console.logs the project looked like a diary.",
-          "Could have written tests... but decided to write memes in the code instead."
+          "Built and optimized key frontend components, improving performance and usability.",
+          "Collaborated with the team on architecture decisions and feature planning.",
+          "Ensured code quality, maintainability, and consistency across the project."
         ]
       },
       {

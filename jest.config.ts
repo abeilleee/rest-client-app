@@ -28,7 +28,20 @@ const config: Config = {
   collectCoverage: true,
 
   // An array of glob patterns indicating a set of files for which coverage information should be collected
-  // collectCoverageFrom: undefined,
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx,ts,tsx}',
+    '!src/**/*.test.{js,jsx,ts,tsx}',
+    '!src/i18n/*.{js,jsx,ts,tsx}',
+    '!src/types/*.{js,jsx,ts,tsx}',
+    '!src/utils/supabase/**/*.{js,jsx,ts,tsx}',
+    '!src/middleware.ts',
+    '!src/theme.ts',
+    '!src/utils/restClientUtils.ts',
+    '!src/components/History/HistoryTable.tsx',
+    '!src/app/**/layout.tsx',
+    '!src/app/**/route.ts',
+    '!src/app/**/not-found.tsx',
+  ],
 
   // The directory where Jest should output its coverage files
   coverageDirectory: 'coverage',
