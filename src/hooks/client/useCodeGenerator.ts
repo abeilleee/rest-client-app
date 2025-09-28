@@ -92,6 +92,7 @@ export const useCodeGenerator = ({ requestData }: UseCodeGeneratorProps) => {
 
           const snippetOptions: GenerateSnippetOptions<LanguageKey> = {
             ...replacedData,
+            method: requestData.method,
             language: language as LanguageKey,
             variant: variant as VariantKey<LanguageKey>,
           };
